@@ -5,6 +5,9 @@ import { Shield, Globe, Trophy, Smartphone, Users, Zap, Download, ExternalLink }
 const HERO_IMAGE_URL = "https://cocozqaswhyugfbilbxk.supabase.co/storage/v1/object/public/Codex-Lab/piger.jpg";
 const LOGO_IMAGE_URL = "https://cocozqaswhyugfbilbxk.supabase.co/storage/v1/object/public/Codex-Lab/white-Photoroom.png";
 
+// Android app build (iOS coming soon)
+const ANDROID_BUILD_URL = "https://expo.dev/accounts/ransom070/projects/pingou/builds/4c3ce3fd-55d0-4242-8c61-4d2c164c5a90";
+
 // Logo Component for reusability
 const Logo = ({ className = "w-8 h-8" }) => (
   <img 
@@ -60,20 +63,28 @@ const HeroSection = () => (
           
           {/* App Store Badges */}
           <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start items-center mb-16">
-            <button className="group bg-black text-white px-8 py-4 rounded-2xl flex items-center space-x-3 hover:bg-gray-800 transition-all duration-300 transform hover:scale-105">
+            <button
+              disabled
+              className="group bg-black text-white px-8 py-4 rounded-2xl flex items-center space-x-3 opacity-60 cursor-not-allowed relative"
+            >
               <Smartphone className="w-6 h-6" />
               <div className="text-left">
-                <div className="text-sm">Download on</div>
+                <div className="text-sm">Coming soon on</div>
                 <div className="text-lg font-semibold">App Store</div>
               </div>
             </button>
-            <button className="group border-2 border-black text-black px-8 py-4 rounded-2xl flex items-center space-x-3 hover:bg-black hover:text-white transition-all duration-300 transform hover:scale-105">
+            <a
+              href={ANDROID_BUILD_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group border-2 border-black text-black px-8 py-4 rounded-2xl flex items-center space-x-3 hover:bg-black hover:text-white transition-all duration-300 transform hover:scale-105"
+            >
               <Smartphone className="w-6 h-6" />
               <div className="text-left">
                 <div className="text-sm">Get it on</div>
-                <div className="text-lg font-semibold">Google Play</div>
+                <div className="text-lg font-semibold">Android</div>
               </div>
-            </button>
+            </a>
           </div>
         </div>
 
@@ -206,11 +217,16 @@ const CTASection = () => (
       <p className="text-xl text-gray-300 mb-12 max-w-2xl mx-auto leading-relaxed">
         Join thousands of users who are already networking smarter with Pingou.
       </p>
-      <button className="group bg-white text-black px-12 py-6 rounded-2xl text-xl font-bold hover:bg-gray-100 transition-all duration-300 transform hover:scale-105 inline-flex items-center space-x-3">
+      <a
+        href={ANDROID_BUILD_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="group bg-white text-black px-12 py-6 rounded-2xl text-xl font-bold hover:bg-gray-100 transition-all duration-300 transform hover:scale-105 inline-flex items-center space-x-3"
+      >
         <Download className="w-6 h-6" />
-        <span>Download Now</span>
+        <span>Download for Android</span>
         <ExternalLink className="w-5 h-5 group-hover:translate-x-1 transition-transform duration-200" />
-      </button>
+      </a>
     </div>
   </section>
 );
